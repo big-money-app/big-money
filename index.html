@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIG MONEY - Investment Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--blue:#1a1aff;--blue2:#2d2dff;--dk:#0000cc;--gold:#f5a623;--gold2:#ffd700;--green:#00c853;--red:#ff3d3d;--bg:#f0f2f8;--card:#fff;--sub:#888;--r:14px;--sh:0 4px 20px rgba(0,0,150,.10)}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:#111;max-width:420px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding-bottom:80px;animation:fi .25s ease}
+.screen.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.auth-wrap{display:none;min-height:100vh;background:linear-gradient(160deg,#0000ee,#1a1aff 40%,#0044ff);flex-direction:column;align-items:center;justify-content:center;padding:28px 20px}
+.auth-wrap.active{display:flex}
+.logo{font-family:'Rajdhani',sans-serif;font-size:46px;font-weight:700;color:#fff;letter-spacing:2px;text-shadow:0 2px 20px rgba(255,255,0,.3)}
+.logo span{color:var(--gold2)}
+.tagline{color:rgba(255,255,255,.7);font-size:13px;margin-bottom:28px;letter-spacing:1px}
+.acard{background:#fff;border-radius:22px;padding:26px 20px;width:100%;box-shadow:0 20px 60px rgba(0,0,100,.3)}
+.tabs{display:flex;background:#f0f2f8;border-radius:10px;padding:3px;margin-bottom:20px}
+.tab{flex:1;padding:9px;text-align:center;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;color:var(--sub);transition:.2s}
+.tab.active{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(0,0,255,.3)}
+.fg{margin-bottom:13px}
+.fg label{font-size:11px;font-weight:700;color:var(--sub);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.5px}
+.fi{width:100%;padding:12px 14px;border:2px solid #e8eaf0;border-radius:10px;font-size:15px;font-family:'Nunito',sans-serif;outline:none;transition:.2s;background:#fafbff}
+.fi:focus{border-color:var(--blue);background:#fff}
+.otp-row{display:flex;gap:8px}
+.otp-row .fi{flex:1}
+.send-btn{padding:11px 13px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;font-family:'Nunito',sans-serif;transition:.2s}
+.send-btn:disabled{background:#bbb;cursor:not-allowed}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 6px 20px rgba(0,0,255,.3);transition:.2s;margin-top:4px}
+.sw{text-align:center;margin-top:12px;font-size:13px;color:var(--sub)}
+.sw span{color:var(--blue);font-weight:700;cursor:pointer}
+.otp-note{background:#e8f4fd;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;color:#0044cc;text-align:center;margin-bottom:10px;display:none}
+
+.top{background:var(--blue);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,200,.3)}
+.top-title{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:1px}
+.top-title span{color:var(--gold2)}
+.top-ico{width:34px;height:34px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;text-decoration:none;cursor:pointer}
+
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;display:flex;box-shadow:0 -3px 20px rgba(0,0,100,.1);z-index:200;border-top:1px solid #eef}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 4px 7px;cursor:pointer;color:var(--sub);font-size:10px;font-weight:700;gap:2px;transition:.2s}
+.ni.active{color:var(--blue)}
+.ni .ico{font-size:20px}
+
+.banner{margin:14px;border-radius:var(--r);background:linear-gradient(135deg,#005500,#008800,#00aa00);padding:16px}
+.bn-ttl{color:var(--gold2);font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;text-align:center;border:2px solid var(--gold2);padding:3px 12px;display:inline-block;width:100%;border-radius:4px;margin-bottom:10px}
+.br{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.bn{background:var(--gold);color:#000;font-weight:800;font-size:11px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--gold2)}
+.bt{color:#fff;font-size:13px;font-weight:700}
+.bt b{color:var(--gold2);font-size:14px}
+.card{background:var(--card);border-radius:var(--r);padding:15px;margin:0 14px 12px;box-shadow:var(--sh)}
+.mq{background:linear-gradient(135deg,#ff7700,#ff9900);border-radius:25px;margin:0 14px 12px;padding:10px 15px;overflow:hidden}
+.mq span{color:#fff;font-weight:700;font-size:12px;white-space:nowrap;animation:mq 22s linear infinite;display:inline-block}
+@keyframes mq{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.dc{background:var(--card);border-radius:var(--r);margin:0 14px 12px;padding:14px;box-shadow:var(--sh)}
+.timer-row{display:flex;gap:3px;align-items:center}
+.tb{background:#00bcd4;color:#fff;font-weight:800;font-size:14px;width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center}
+.tc{font-weight:800;color:#00bcd4}
+.rt{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:12px}
+.ri{text-align:center}
+
+.dtabs{display:flex;border-bottom:2px solid #eef;background:#fff;position:sticky;top:52px;z-index:50}
+.dtab{flex:1;padding:12px;text-align:center;font-weight:800;font-size:14px;cursor:pointer;color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-2px}
+.dtab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:6px 12px;border-radius:20px;border:2px solid #e0e4f0;font-size:12px;font-weight:700;cursor:pointer;color:var(--sub)}
+.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dep-item{background:var(--card);border-radius:var(--r);padding:13px;margin-bottom:9px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between}
+.dbb{background:var(--blue);color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}
+
+.tools-screen-bg{background:#f5f5f5;min-height:100vh}
+.tool-card{background:#fff;border-radius:20px;margin:0 14px 14px;box-shadow:0 2px 16px rgba(0,0,0,.10);overflow:hidden;position:relative}
+.tool-card-inner{padding:18px 16px 16px}
+.tool-card-controls{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.wd-label{font-size:11px;font-weight:800;color:rgba(255,255,255,.8);background:rgba(0,0,0,.18);padding:4px 10px;border-radius:8px}
+.wd-toggle{width:54px;height:30px;border-radius:15px;border:none;cursor:pointer;position:relative;background:rgba(0,0,0,.25);flex-shrink:0}
+.wd-knob{position:absolute;top:4px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.wd-toggle.on .wd-knob{left:28px}
+.wd-toggle.off .wd-knob{left:4px}
+.wd-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 12px;border-radius:20px;border:2px solid rgba(255,255,255,.4);color:#fff}
+.wd-status.running{background:rgba(0,0,0,.18)}
+.wd-status.stopped{background:rgba(0,0,0,.25)}
+.status-dot{width:8px;height:8px;border-radius:50%}
+.running .status-dot{background:#00ff7f;box-shadow:0 0 6px #00ff7f;animation:blink 1.4s infinite}
+.stopped .status-dot{background:#ff4444}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.tool-card-upi-id{font-size:18px;font-weight:800;color:#fff;word-break:break-all}
+.tool-card-phone{font-size:13px;color:rgba(255,255,255,.75);margin-top:3px}
+.tool-card-brand{position:absolute;right:14px;bottom:16px;opacity:.18;font-size:28px;font-weight:900;color:#fff}
+.fab{position:fixed;bottom:90px;right:18px;width:56px;height:56px;background:#f5a623;color:#fff;border:none;border-radius:50%;font-size:28px;cursor:pointer;box-shadow:0 6px 20px rgba(245,166,35,.5);z-index:150;display:none;align-items:center;justify-content:center}
+.fab.show{display:flex}
+
+.wtype-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:4px 0}
+.wtype-item{background:#f8f9ff;border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;border:2px solid #eef;position:relative}
+.wtype-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:20px;font-weight:900;color:#fff}
+.wtype-name{font-size:12px;font-weight:800}
+.wtype-new{position:absolute;top:-6px;right:-6px;background:#ff3d3d;color:#fff;font-size:9px;padding:2px 6px;border-radius:8px}
+
+.step-wrap{display:flex;align-items:center;margin-bottom:24px}
+.step-col{display:flex;flex-direction:column;align-items:center;flex:1}
+.step-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.step-circle.active{background:#2196f3;color:#fff}
+.step-circle.done{background:#4caf50;color:#fff}
+.step-circle.inactive{background:#e0e0e0;color:#999}
+.step-label{font-size:10px;font-weight:700;margin-top:3px}
+.step-label.active{color:#2196f3}
+.step-line{flex:1;height:2px;background:#e0e0e0;margin:0 4px 14px}
+.step-line.done{background:#4caf50}
+
+.add-tool-logo{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;margin-bottom:4px}
+.add-tool-name{font-size:22px;font-weight:800;margin-bottom:18px}
+.authorize-box{background:#e8f4fd;border-radius:12px;padding:14px;margin-bottom:18px;font-size:13px;color:#555;line-height:1.8}
+.phone-input-row{display:flex;align-items:center;border:2px solid #e0e4f0;border-radius:12px;overflow:hidden;background:#fafbff;margin-bottom:12px}
+.phone-prefix{display:flex;align-items:center;gap:6px;padding:13px 12px;font-size:14px;font-weight:700;color:#555;border-right:2px solid #e0e4f0}
+.phone-input-row input{flex:1;padding:13px 12px;border:none;outline:none;font-size:15px;background:transparent}
+.pass-input-row{display:flex;align-items:center;border:2px solid #e0e4f0;border-radius:12px;overflow:hidden;background:#fafbff;margin-bottom:6px}
+.pass-input-row .pi{padding:13px 12px;color:#999}
+.pass-input-row input{flex:1;padding:13px 8px;border:none;outline:none;font-size:15px;background:transparent}
+.next-btn{width:100%;padding:15px;background:#2196f3;color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+
+.otp-sent-info{background:#e8f5e9;border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px;color:#2e7d32;font-weight:700;text-align:center}
+.otp-box{width:44px;height:54px;border:2px solid #d0d4e8;border-radius:12px;text-align:center;font-size:24px;font-weight:800;background:#fafbff}
+.otp-box:focus{border-color:#2196f3;outline:none}
+.otp-countdown{text-align:center;font-size:13px;font-weight:700;margin-bottom:18px}
+
+.ah{background:var(--blue);padding:16px;color:#fff}
+.ab{background:rgba(0,0,150,.3);border-radius:12px;padding:14px;display:flex;margin-top:12px}
+.bi{flex:1;text-align:center}
+.bi+.bi{border-left:1px solid rgba(255,255,255,.2)}
+.ml{background:#fff;margin:14px;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.mi{display:flex;align-items:center;gap:12px;padding:14px 15px;border-bottom:1px solid #f4f6fc;cursor:pointer}
+.mi:active{background:#f8f9ff}
+.miw{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+.th{background:linear-gradient(135deg,var(--blue),#0044ff);padding:16px;color:#fff}
+.rcr{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border-radius:10px;padding:10px 13px;margin-top:8px}
+.copy-btn{background:var(--gold);color:#000;border:none;padding:7px 12px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer}
+.elig-card{background:linear-gradient(135deg,#fff8e0,#fff3cc);border-radius:var(--r);margin:14px;padding:16px;border:2px solid var(--gold)}
+.elig-step{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.elig-num{width:28px;height:28px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.elig-done{background:var(--green)}
+.invite-btn{width:100%;margin-top:10px;padding:10px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:22px 22px 0 0;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
+.mt{font-size:17px;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.mc{font-size:20px;background:none;border:none;cursor:pointer;color:#888}
+.admin-badge{background:#ff9800;color:#000;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:800;margin-left:8px}
+
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 20px;border-radius:25px;font-size:13px;font-weight:700;opacity:0;transition:.3s;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.loader{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.b-pending{background:#fff3e0;color:#ff9800}
+.b-approved{background:#e8f5e9;color:#2e7d32}
+.b-rejected{background:#ffebee;color:#c62828}
+.ir{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;border-bottom:1px solid #f0f2f8}
+.status-badge{font-size:11px;padding:2px 8px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="auth-wrap active" id="authWrap">
+  <div class="logo">BIG <span>MONEY</span></div>
+  <div class="tagline">💰 INVEST • EARN • GROW</div>
+  <div class="acard">
+    <div class="tabs">
+      <div class="tab active" id="lTab" onclick="switchTab('login')">Login</div>
+      <div class="tab" id="rTab" onclick="switchTab('register')">Register</div>
+    </div>
+    <div id="loginForm">
+      <div class="fg"><label>Mobile Number</label><input class="fi" id="lPhone" type="tel" placeholder="10-digit mobile" maxlength="10"></div>
+      <div class="fg"><label>Password</label><input class="fi" id="lPass" type="password" placeholder="Your password"></div>
+      <button class="btn" id="lBtn" onclick="doLogin()">LOGIN</button>
+      <div class="sw">No account? <span onclick="switchTab('register')">Register Now</span></div>
+    </div>
+    <div id="regForm" style="display:none">
+      <div class="fg"><label>Mobile Number</label><input class="fi" id="rPhone" type="tel" placeholder="10-digit mobile" maxlength="10"></div>
+      <div class="fg"><label>Email (OTP sent here ✉️)</label><input class="fi" id="rEmail" type="email" placeholder="Enter your email"></div>
+      <div class="fg"><label>OTP</label>
+        <div class="otp-row">
+          <input class="fi" id="rOtp" type="number" placeholder="6-digit OTP">
+          <button class="send-btn" id="rOtpBtn" onclick="sendOtp()">Send OTP</button>
+        </div>
+      </div>
+      <div class="otp-note" id="rOtpNote"></div>
+      <div class="fg"><label>Password</label><input class="fi" id="rPass" type="password" placeholder="Create password (min 6)"></div>
+      <div class="fg"><label>Referral Code (Optional)</label><input class="fi" id="rRef" type="text" placeholder="Friend's referral code"></div>
+      <button class="btn" id="rBtn" onclick="doRegister()">CREATE ACCOUNT</button>
+      <div class="sw">Have account? <span onclick="switchTab('login')">Login</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+
+<div class="screen active" id="homeScreen">
+  <div class="top">
+    <div class="top-title">BIG <span>MONEY</span></div>
+    <div class="top-ico" onclick="openTelegramSupport()">🎧</div>
+  </div>
+  <div class="banner">
+    <span class="bn-ttl">» TEAM INVITATION BONUS «</span>
+    <div class="br"><div class="bn">01</div><div class="bt">Invite 5 Members — <b>₹2,000</b></div></div>
+    <div class="br"><div class="bn">02</div><div class="bt">Invite 10 Members — <b>₹7,500</b></div></div>
+    <div class="br"><div class="bn">03</div><div class="bt">Invite 20 Members — <b>₹24,000</b></div></div>
+  </div>
+  <div class="mq"><span>🎉 Welcome to BIG MONEY! Earn 15% daily returns. Invite friends and earn referral bonuses! 💰</span></div>
+  <div class="dc">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-size:12px;color:var(--sub);font-weight:700">⏱ Next Reset</div>
+      <div class="timer-row"><div class="tb" id="t1">0</div><div class="tb" id="t2">0</div><div class="tc">:</div><div class="tb" id="t3">0</div><div class="tb" id="t4">0</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--sub);font-weight:700">💼 Your Balance</div>
+    <div style="font-size:24px;font-weight:800" id="homebal">₹0.00</div>
+    <div class="rt">
+      <div class="ri"><div style="font-size:20px">🪙</div><div style="font-size:11px;font-weight:800;color:var(--blue)">100</div><div style="font-size:10px;color:var(--sub)">10k</div></div>
+      <div class="ri"><div style="font-size:20px">🪙</div><div style="font-size:11px;font-weight:800;color:var(--blue)">200</div><div style="font-size:10px;color:var(--sub)">20k</div></div>
+      <div class="ri"><div style="font-size:20px">🪙</div><div style="font-size:11px;font-weight:800;color:var(--blue)">300</div><div style="font-size:10px;color:var(--sub)">30k</div></div>
+      <div class="ri"><div style="font-size:20px">🪙</div><div style="font-size:11px;font-weight:800;color:var(--blue)">400</div><div style="font-size:10px;color:var(--sub)">40k</div></div>
+      <div class="ri"><div style="font-size:20px">🪙</div><div style="font-size:11px;font-weight:800;color:var(--blue)">500</div><div style="font-size:10px;color:var(--sub)">50k</div></div>
+      <div class="ri"><div style="font-size:20px">🪙</div><div style="font-size:11px;font-weight:800;color:var(--blue)">600</div><div style="font-size:10px;color:var(--sub)">60k</div></div>
+    </div>
+  </div>
+  <div id="homeActiveTools" style="margin:0 14px 14px"></div>
+</div>
+
+<div class="screen" id="depositScreen">
+  <div class="top"><div class="top-title">Deposit</div><div class="top-ico" onclick="openTelegramSupport()">🎧</div></div>
+  <div class="dtabs">
+    <div class="dtab active" id="inrTab" onclick="switchDep('inr')">INR</div>
+    <div class="dtab" id="usdtTab" onclick="switchDep('usdt')">USDT</div>
+  </div>
+  <div id="inrContent">
+    <div class="card" style="margin-top:14px">
+      <div style="font-size:12px;color:var(--sub);font-weight:700;display:flex;justify-content:space-between">
+        <span>💼 Your Balance</span>
+        <span style="color:var(--blue);cursor:pointer" onclick="howToDeposit()">▷ How To Deposit</span>
+      </div>
+      <div style="font-size:28px;font-weight:800;color:var(--blue);margin:6px 0 10px" id="depBal">₹0.00</div>
+      <div class="chips">
+        <div class="chip active" onclick="filterDep(this,'all')">All</div>
+        <div class="chip" onclick="filterDep(this,100)">100+</div>
+        <div class="chip" onclick="filterDep(this,1000)">1k+</div>
+        <div class="chip" onclick="filterDep(this,3000)">3k+</div>
+        <div class="chip" onclick="filterDep(this,5000)">5k+</div>
+      </div>
+    </div>
+    <div style="padding:0 14px" id="depList"></div>
+  </div>
+  <div id="usdtContent" style="display:none">
+    <div class="card" style="margin-top:14px">
+      <div style="font-size:12px;color:var(--sub);font-weight:700">💼 Your Balance</div>
+      <div style="font-size:28px;font-weight:800;color:var(--blue);margin:6px 0 10px" id="depBal2">₹0.00</div>
+    </div>
+    <div style="padding:0 14px">
+      <div class="card">
+        <div style="display:flex;gap:10px;margin-bottom:12px">
+          <input style="flex:1;padding:11px 13px;border:2px solid #e0e4f0;border-radius:10px;font-size:15px;outline:none" id="uAmt" type="number" placeholder="0.00 USDT" oninput="calcU()">
+          <div style="background:#f0f2f8;border-radius:10px;padding:11px 13px;font-weight:800;font-size:12px">1 USDT = 105 INR</div>
+        </div>
+        <div class="ir"><span style="color:var(--sub)">Estimated bonus</span><span style="font-weight:800" id="uBonus">0 INR</span></div>
+        <div class="ir"><span style="color:var(--sub)">You will receive</span><span style="font-weight:800;color:var(--blue)" id="uReceive">0 INR</span></div>
+        <div style="background:#fff0f0;border-radius:10px;padding:11px;margin:12px 0;font-size:12px;color:#cc0000">* Enter amount to deposit.<br>* Ensure you have a valid TRC20 wallet.<br>* Send screenshot to Telegram after transfer.</div>
+        <button onclick="confirmUsdt()" style="width:100%;padding:13px;background:linear-gradient(135deg,var(--dk),var(--blue));color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer">Confirm USDT Deposit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen tools-screen-bg" id="toolScreen">
+  <div class="top"><div class="top-title">Tools</div><div class="top-ico" onclick="openTelegramSupport()">🎧</div></div>
+  <div style="height:14px"></div>
+  <div id="toolCardsList"></div>
+  <div id="toolEmptyState" style="display:none;text-align:center;padding:50px 20px">
+    <div style="font-size:60px;margin-bottom:16px">💳</div>
+    <div style="font-size:18px;font-weight:800;color:#333">No Tools Added Yet</div>
+    <div style="font-size:13px;color:#888;margin-top:8px">Tap the + button below to add your first payment tool</div>
+  </div>
+</div>
+
+<div class="screen" id="teamsScreen">
+  <div class="top"><div class="top-title">My <span>Team</span></div><div class="top-ico" onclick="openTelegramSupport()">🎧</div></div>
+  <div class="th">
+    <div style="font-size:11px;opacity:.7;font-weight:700">YOUR REFERRAL CODE</div>
+    <div class="rcr"><div style="font-size:17px;font-weight:800;color:var(--gold2);flex:1;letter-spacing:2px" id="myRef">...</div><button class="copy-btn" onclick="copyRef()">COPY</button></div>
+  </div>
+  <div class="elig-card" id="eligCard">
+    <div style="font-size:15px;font-weight:800;color:#aa6600;margin-bottom:12px">🔓 Unlock Withdrawal</div>
+    <div class="elig-step"><div class="elig-num" id="step1Ico">1</div><div style="font-size:13px;font-weight:700">Refer 2 friends to BIG MONEY</div></div>
+    <div class="elig-step"><div class="elig-num" id="step2Ico">2</div><div style="font-size:13px;font-weight:700">Both friends add money (₹500+ each)</div></div>
+    <div class="elig-step"><div class="elig-num" id="step3Ico">3</div><div style="font-size:13px;font-weight:700">Their combined total must reach ₹1000</div></div>
+    <div style="margin-top:12px;background:rgba(0,0,255,.08);border-radius:8px;padding:10px;font-size:12px;font-weight:700;color:var(--blue)" id="eligStatus">Loading...</div>
+    <button class="invite-btn" onclick="shareApp()">📤 Invite Friends Now</button>
+  </div>
+  <div class="elig-card" id="eligDone" style="display:none;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-color:var(--green)">
+    <div style="font-size:20px;text-align:center">🎉</div>
+    <div style="font-size:15px;font-weight:800;color:#1b5e20;text-align:center">Withdrawal Unlocked!</div>
+  </div>
+  <div style="padding:0 14px;margin:14px 0 10px;font-size:12px;font-weight:700;color:var(--sub)">Bonus Tiers</div>
+  <div style="padding:0 14px">
+    <div style="background:var(--card);border-radius:var(--r);padding:13px;margin-bottom:8px;display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;background:linear-gradient(135deg,#f5a623,#ffd700);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">5</div><div style="flex:1"><div style="font-weight:800">Invite 5 Members</div><div style="font-size:12px;color:var(--sub)">Each completes ₹15,000 tasks</div></div><div style="font-size:18px;font-weight:800;color:var(--green)">₹2,000</div></div>
+    <div style="background:var(--card);border-radius:var(--r);padding:13px;margin-bottom:8px;display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;background:linear-gradient(135deg,#f5a623,#ffd700);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">10</div><div style="flex:1"><div style="font-weight:800">Invite 10 Members</div><div style="font-size:12px;color:var(--sub)">Each completes ₹25,000 tasks</div></div><div style="font-size:18px;font-weight:800;color:var(--green)">₹7,500</div></div>
+    <div style="background:var(--card);border-radius:var(--r);padding:13px;margin-bottom:8px;display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;background:linear-gradient(135deg,#f5a623,#ffd700);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">20</div><div style="flex:1"><div style="font-weight:800">Invite 20 Members</div><div style="font-size:12px;color:var(--sub)">Each completes ₹35,000 tasks</div></div><div style="font-size:18px;font-weight:800;color:var(--green)">₹24,000</div></div>
+  </div>
+  <div style="background:var(--card);margin:0 14px 14px;border-radius:var(--r);padding:14px">
+    <div class="ir"><span style="color:var(--sub)">Total Members</span><span style="font-weight:800;color:var(--blue)" id="tMembers">0</span></div>
+    <div class="ir"><span style="color:var(--sub)">Friends Deposited</span><span style="font-weight:800;color:var(--green)" id="tFriendsDep">0 / 2</span></div>
+    <div class="ir"><span style="color:var(--sub)">Referral Bonus</span><span style="font-weight:800;color:var(--blue)" id="tBonus">₹0</span></div>
+  </div>
+</div>
+
+<div class="screen" id="assetsScreen">
+  <div class="top"><div class="top-title">Assets</div><div class="top-ico" onclick="openTelegramSupport()">🎧</div></div>
+  <div class="ah">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <div style="width:46px;height:46px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">👤</div>
+      <div style="flex:1"><div style="font-size:17px;font-weight:800" id="aPhone">--</div><div style="font-size:12px;opacity:.7">ID: <span id="aId">--</span></div></div>
+      <div style="background:rgba(255,255,255,.15);padding:5px 12px;border-radius:18px;font-size:12px;font-weight:700">Reward: 5%</div>
+    </div>
+    <div class="ab">
+      <div class="bi"><div style="font-size:22px;font-weight:800" id="aBal">₹0.00</div><div style="font-size:11px;opacity:.7">Deposit Amount</div></div>
+      <div class="bi"><div style="font-size:22px;font-weight:800" id="aEarn">₹0.00</div><div style="font-size:11px;opacity:.7">Earnings</div></div>
+    </div>
+  </div>
+  <div class="ml">
+    <div class="mi" onclick="openModal('txns')"><div class="miw" style="background:#eef3ff">💵</div><div style="flex:1;font-weight:700">Transactions</div><div style="color:#ccc">›</div></div>
+    <div class="mi" onclick="openModal('depHist')"><div class="miw" style="background:#e8fff0">📥</div><div style="flex:1;font-weight:700">Deposit History</div><div style="color:#ccc">›</div></div>
+    <div class="mi" onclick="openModal('wdHist')"><div class="miw" style="background:#fff0f0">📤</div><div style="flex:1;font-weight:700">Withdrawal History</div><div style="color:#ccc">›</div></div>
+    <div class="mi" onclick="openModal('withdraw')"><div class="miw" style="background:#fff8e0">💸</div><div style="flex:1;font-weight:700">Withdraw Funds</div><div style="color:#ccc">›</div></div>
+    <div class="mi" onclick="openModal('pin')"><div class="miw" style="background:#f0f4ff">🛡️</div><div style="flex:1;font-weight:700">Payment PIN</div><div style="color:#ccc">›</div></div>
+    <div class="mi" onclick="openModal('chpass')"><div class="miw" style="background:#e8f8ff">🔒</div><div style="flex:1;font-weight:700">Change Password</div><div style="color:#ccc">›</div></div>
+    <div class="mi" onclick="logout()"><div class="miw" style="background:#fff0f0">🚪</div><div style="flex:1;font-weight:700;color:var(--red)">Logout</div><div style="color:#ccc">›</div></div>
+  </div>
+</div>
+
+<div class="bnav">
+  <div class="ni active" id="nav-home" onclick="navigate('home')"><div class="ico">🏠</div><span>Home</span></div>
+  <div class="ni" id="nav-deposit" onclick="navigate('deposit')"><div class="ico">📋</div><span>Deposit</span></div>
+  <div class="ni" id="nav-tool" onclick="navigate('tool')"><div class="ico">⚡</div><span>Tool</span></div>
+  <div class="ni" id="nav-teams" onclick="navigate('teams')"><div class="ico">👥</div><span>Teams</span></div>
+  <div class="ni" id="nav-assets" onclick="navigate('assets')"><div class="ico">👤</div><span>Assets</span></div>
+</div>
+
+<button class="fab" id="fabBtn" onclick="openWalletTypePicker()">＋</button>
+
+</div>
+
+<div class="overlay" id="overlay" onclick="closeOverlay(event)"><div class="modal" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CONFIGURATION
+// ============================================================
+const UPI_ID = 'krishnameena007@fam';
+const ADMIN_TELEGRAM = 'AyushJarwal';  // Your Telegram username
+
+let currentUser = null;
+let users = [];
+let deposits = [];
+let withdrawals = [];
+let transactions = [];
+let userTools = [];
+let pendingDeposits = [];
+let pendingWithdrawals = [];
+
+function loadData() {
+  try {
+    users = JSON.parse(localStorage.getItem('bm_users') || '[]');
+    deposits = JSON.parse(localStorage.getItem('bm_deposits') || '[]');
+    withdrawals = JSON.parse(localStorage.getItem('bm_withdrawals') || '[]');
+    transactions = JSON.parse(localStorage.getItem('bm_transactions') || '[]');
+    userTools = JSON.parse(localStorage.getItem('bm_tools') || '[]');
+    const savedUser = localStorage.getItem('bm_current_user');
+    if(savedUser) currentUser = JSON.parse(savedUser);
+  } catch(e) { console.log('Error loading data', e); }
+}
+
+function saveData() {
+  localStorage.setItem('bm_users', JSON.stringify(users));
+  localStorage.setItem('bm_deposits', JSON.stringify(deposits));
+  localStorage.setItem('bm_withdrawals', JSON.stringify(withdrawals));
+  localStorage.setItem('bm_transactions', JSON.stringify(transactions));
+  localStorage.setItem('bm_tools', JSON.stringify(userTools));
+  if(currentUser) localStorage.setItem('bm_current_user', JSON.stringify(currentUser));
+  else localStorage.removeItem('bm_current_user');
+}
+
+function generateId() {
+  return 'BM' + Math.random().toString(36).substr(2, 8).toUpperCase();
+}
+
+function addTransaction(userId, type, amount, status = 'pending') {
+  transactions.push({ id: generateId(), userId, type, amount, status, createdAt: new Date().toISOString() });
+  saveData();
+}
+
+// ============================================================
+// TELEGRAM SUPPORT - Customer Care
+// ============================================================
+function openTelegramSupport() {
+  const message = `Hello Admin,%0A%0AI need assistance with BIG MONEY app.%0A%0AMy Details:%0A- User ID: ${currentUser?.id || 'Not logged in'}%0A- Phone: ${currentUser?.phone || 'N/A'}%0A%0AIssue: [Please describe your issue]%0A%0AThank you!`;
+  window.open(`https://t.me/${ADMIN_TELEGRAM}?text=${message}`, '_blank');
+}
+
+// ============================================================
+// AUTH FUNCTIONS
+// ============================================================
+let generatedOtp = '';
+
+function sendOtp() {
+  const email = document.getElementById('rEmail').value.trim();
+  if(!email) { toast('Enter email first'); return; }
+  
+  generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+  const note = document.getElementById('rOtpNote');
+  note.style.display = 'block';
+  note.innerHTML = '🔐 Your OTP: <span style="font-size:22px;letter-spacing:4px;color:#1a1aff;font-family:monospace">' + generatedOtp + '</span>';
+  
+  const otpField = document.getElementById('rOtp');
+  if(otpField) otpField.value = generatedOtp;
+  
+  toast('OTP generated!');
+  
+  let sec = 60;
+  const btn = document.getElementById('rOtpBtn');
+  btn.disabled = true;
+  const timer = setInterval(() => {
+    sec--;
+    btn.textContent = sec + 's';
+    if(sec <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = 'Send OTP'; }
+  }, 1000);
+}
+
+function switchTab(tab) {
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('regForm').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('lTab').classList.toggle('active', tab === 'login');
+  document.getElementById('rTab').classList.toggle('active', tab === 'register');
+}
+
+function doRegister() {
+  const phone = document.getElementById('rPhone').value.trim();
+  const email = document.getElementById('rEmail').value.trim();
+  const otp = document.getElementById('rOtp').value.trim();
+  const pass = document.getElementById('rPass').value;
+  const refCode = document.getElementById('rRef').value.trim();
+  
+  if(!phone || phone.length !== 10) { toast('Enter valid 10-digit mobile number'); return; }
+  if(!email) { toast('Enter email address'); return; }
+  if(!otp) { toast('Enter OTP'); return; }
+  if(otp !== generatedOtp) { toast('Invalid OTP!'); return; }
+  if(!pass || pass.length < 6) { toast('Password must be at least 6 characters'); return; }
+  if(users.find(u => u.phone === phone)) { toast('User already exists! Please login.'); return; }
+  
+  const newUser = {
+    id: generateId(),
+    phone: phone,
+    email: email,
+    password: pass,
+    refCode: generateId(),
+    referredBy: refCode || null,
+    balance: 0,
+    earnings: 0,
+    pin: null,
+    createdAt: new Date().toISOString()
+  };
+  
+  users.push(newUser);
+  
+  if(refCode) {
+    const referrer = users.find(u => u.refCode === refCode);
+    if(referrer) {
+      const bonus = 100;
+      referrer.balance += bonus;
+      addTransaction(referrer.id, 'referral_bonus', bonus, 'approved');
+      toast('Referrer got ₹' + bonus + ' bonus!');
+    }
+  }
+  
+  currentUser = newUser;
+  saveData();
+  toast('Account created successfully! 🎉');
+  showApp();
+}
+
+function doLogin() {
+  const phone = document.getElementById('lPhone').value.trim();
+  const pass = document.getElementById('lPass').value;
+  
+  if(!phone || !pass) { toast('Enter mobile number and password'); return; }
+  
+  const user = users.find(u => u.phone === phone && u.password === pass);
+  if(!user) { toast('Invalid credentials!'); return; }
+  
+  currentUser = user;
+  saveData();
+  toast('Welcome back! 🎉');
+  showApp();
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('bm_current_user');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('authWrap').classList.add('active');
+  toast('Logged out');
+}
+
+function showApp() {
+  document.getElementById('authWrap').classList.remove('active');
+  document.getElementById('app').style.display = 'block';
+  updateUI();
+  renderDeps();
+  renderToolScreen();
+  loadTeamData();
+  startTimer();
+}
+
+function updateUI() {
+  if(!currentUser) return;
+  const bal = currentUser.balance.toFixed(2);
+  const earn = currentUser.earnings.toFixed(2);
+  document.getElementById('homebal').textContent = '₹' + bal;
+  document.getElementById('depBal').textContent = '₹' + bal;
+  document.getElementById('depBal2').textContent = '₹' + bal;
+  document.getElementById('aBal').textContent = '₹' + bal;
+  document.getElementById('aEarn').textContent = '₹' + earn;
+  document.getElementById('aPhone').textContent = currentUser.phone;
+  document.getElementById('aId').textContent = currentUser.id;
+  document.getElementById('myRef').textContent = currentUser.refCode;
+  checkEligibility();
+  renderHomeActiveTools();
+}
+
+function loadTeamData() {
+  if(!currentUser) return;
+  const referredUsers = users.filter(u => u.referredBy === currentUser.refCode);
+  const depositedFriends = referredUsers.filter(u => u.balance >= 500);
+  document.getElementById('tMembers').textContent = referredUsers.length;
+  document.getElementById('tFriendsDep').textContent = depositedFriends.length + ' / 2';
+  const totalBonus = referredUsers.reduce((sum, u) => sum + (u.balance * 0.05), 0);
+  document.getElementById('tBonus').textContent = '₹' + totalBonus.toFixed(2);
+}
+
+function checkEligibility() {
+  const referredUsers = users.filter(u => u.referredBy === currentUser?.refCode);
+  const depositedFriends = referredUsers.filter(u => u.balance >= 500);
+  const fd = depositedFriends.length;
+  document.getElementById('step1Ico').classList.toggle('elig-done', fd >= 1);
+  document.getElementById('step2Ico').classList.toggle('elig-done', fd >= 2);
+  const all = fd >= 2;
+  document.getElementById('eligCard').style.display = all ? 'none' : 'block';
+  document.getElementById('eligDone').style.display = all ? 'block' : 'none';
+  document.getElementById('eligStatus').textContent = all ? '✅ Withdrawal unlocked!' : '⚠️ Need ' + (2-fd) + ' more friend(s) with ₹500+ deposit';
+}
+
+function copyRef() {
+  if(currentUser) {
+    navigator.clipboard.writeText(currentUser.refCode);
+    toast('Referral code copied! 📋');
+  }
+}
+
+function shareApp() {
+  const link = window.location.origin + '?ref=' + currentUser?.refCode;
+  if(navigator.share) {
+    navigator.share({ title: 'BIG MONEY', text: 'Join BIG MONEY! Earn 15% daily. Use my code: ' + currentUser?.refCode, url: link });
+  } else {
+    navigator.clipboard.writeText(link);
+    toast('Share link copied! 📋');
+  }
+}
+
+// ============================================================
+// DEPOSIT FUNCTIONS - Send email to admin for approval
+// ============================================================
+const DEPS = [100,250,500,750,1000,1500,2000,3000,5000,7500,10000,15000,20000,30000,50000];
+
+function switchDep(t) {
+  document.getElementById('inrContent').style.display = t === 'inr' ? 'block' : 'none';
+  document.getElementById('usdtContent').style.display = t === 'usdt' ? 'block' : 'none';
+  document.getElementById('inrTab').classList.toggle('active', t === 'inr');
+  document.getElementById('usdtTab').classList.toggle('active', t === 'usdt');
+}
+
+function filterDep(el, min) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderDeps(min);
+}
+
+function renderDeps(min = 'all') {
+  let amts = DEPS;
+  if(min !== 'all') amts = amts.filter(a => a >= min);
+  const el = document.getElementById('depList');
+  if(!el) return;
+  el.innerHTML = amts.map(a => {
+    const daily = (a * 0.15).toFixed(2);
+    const total = (a * 1.15).toFixed(2);
+    return `<div class="dep-item">
+      <div><div style="font-weight:800;font-size:15px">₹${a}</div><div style="font-size:11px;color:var(--sub)">Daily: ₹${daily} | Total: ₹${total}</div></div>
+      <button class="dbb" onclick="initDeposit(${a})">BUY</button>
+    </div>`;
+  }).join('');
+}
+
+function howToDeposit() {
+  document.getElementById('modalBody').innerHTML = `<div class="mt">How To Deposit<button class="mc" onclick="closeModal()">✕</button></div>
+    <div style="font-size:14px;line-height:2.4">
+      <b>Step 1:</b> Choose amount & click BUY<br>
+      <b>Step 2:</b> Copy UPI ID below<br>
+      <b>Step 3:</b> Pay exact amount via UPI<br>
+      <b>Step 4:</b> Enter UTR number<br>
+      <b>Step 5:</b> Submit - Admin will approve
+    </div>
+    <div style="background:#f0f4ff;border-radius:12px;padding:12px;margin-top:12px;text-align:center">
+      <div style="font-size:14px;color:#555">UPI ID to Pay</div>
+      <div style="font-size:20px;font-weight:800;color:var(--blue)">${UPI_ID}</div>
+      <button onclick="copyUPI()" style="margin-top:8px;padding:8px 16px;background:var(--blue);color:#fff;border:none;border-radius:8px;cursor:pointer">📋 Copy UPI</button>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function copyUPI() {
+  navigator.clipboard.writeText(UPI_ID);
+  toast('UPI ID copied!');
+}
+
+let selectedAmount = 0;
+
+function initDeposit(amt) {
+  selectedAmount = amt;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="mt">Deposit ₹${amt}<button class="mc" onclick="closeModal()">✕</button></div>
+    <div style="background:linear-gradient(135deg,#1a1aff,#0044ff);border-radius:12px;padding:12px;margin-bottom:12px;text-align:center">
+      <div style="color:#ffd700;font-size:28px;font-weight:900">₹${amt}</div>
+      <div style="color:#fff;font-size:12px">Pay to this UPI ID</div>
+      <div style="background:#fff;border-radius:8px;padding:12px;margin-top:10px">
+        <div style="font-size:18px;font-weight:800;color:#1a1aff">${UPI_ID}</div>
+        <button onclick="copyUPI()" style="margin-top:8px;padding:8px 16px;background:#1a1aff;color:#fff;border:none;border-radius:8px;cursor:pointer">📋 Copy UPI</button>
+      </div>
+    </div>
+    <div class="fg"><label>📝 UTR / Reference Number</label><input class="fi" id="utrInput" placeholder="Enter UTR number from your UPI app"></div>
+    <button onclick="submitDepositForApproval()" style="width:100%;padding:14px;background:linear-gradient(135deg,#1a1aff,#0044ff);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer">✅ Submit for Approval</button>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function submitDepositForApproval() {
+  const utr = document.getElementById('utrInput')?.value.trim();
+  if(!utr || utr.length < 5) { toast('Enter valid UTR number'); return; }
+  
+  const depositReq = {
+    id: generateId(),
+    userId: currentUser.id,
+    userPhone: currentUser.phone,
+    userEmail: currentUser.email,
+    amount: selectedAmount,
+    utr: utr,
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  };
+  deposits.push(depositReq);
+  addTransaction(currentUser.id, 'deposit_request', selectedAmount, 'pending');
+  saveData();
+  
+  // Send email to admin for approval (opens email client)
+  const subject = encodeURIComponent(`DEPOSIT APPROVAL NEEDED - ₹${selectedAmount}`);
+  const body = encodeURIComponent(
+    `New Deposit Request!\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `💰 AMOUNT: ₹${selectedAmount}\n` +
+    `👤 USER: ${currentUser.phone} (${currentUser.id})\n` +
+    `📧 EMAIL: ${currentUser.email || 'N/A'}\n` +
+    `🔖 UTR: ${utr}\n` +
+    `⏰ TIME: ${new Date().toLocaleString()}\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+    `To APPROVE this deposit, click the link below:\n` +
+    `👉 https://bigmoney-approve.web.app/approve?type=deposit&id=${depositReq.id}&action=approve\n\n` +
+    `To REJECT this deposit, click the link below:\n` +
+    `👉 https://bigmoney-approve.web.app/approve?type=deposit&id=${depositReq.id}&action=reject\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `⚠️ Note: You need to implement a backend or manually update user balance.\n` +
+    `For manual approval, update user balance in localStorage.`
+  );
+  
+  window.location.href = `mailto:${ADMIN_TELEGRAM}@gmail.com?subject=${subject}&body=${body}`;
+  
+  closeModal();
+  toast('Deposit request submitted! Admin will review and approve.');
+}
+
+// ============================================================
+// WITHDRAWAL FUNCTIONS - Send email to admin for approval
+// ============================================================
+function openModal(type) {
+  if(type === 'withdraw') {
+    const canWithdraw = checkWithdrawalEligibility();
+    if(!canWithdraw) {
+      toast('❌ Withdrawal locked! Refer 2 friends with ₹500+ deposit each.');
+      return;
+    }
+    document.getElementById('modalBody').innerHTML = `
+      <div class="mt">Withdraw Funds<button class="mc" onclick="closeModal()">✕</button></div>
+      <div style="background:#f0f4ff;border-radius:12px;padding:12px;margin-bottom:16px">
+        💰 Balance: <b>₹${currentUser.balance.toFixed(2)}</b><br>
+        📈 Earnings: <b>₹${currentUser.earnings.toFixed(2)}</b>
+      </div>
+      <div class="fg"><label>💰 Amount (Min ₹1000)</label><input class="fi" id="wAmt" type="number" placeholder="Enter amount"></div>
+      <div class="fg"><label>👤 Account Holder Name</label><input class="fi" id="wName" placeholder="Your full name"></div>
+      <div class="fg"><label>📲 UPI ID</label><input class="fi" id="wUpi" placeholder="name@paytm"></div>
+      <div class="fg"><label>🔐 Payment PIN</label><input class="fi" id="wPin" type="password" maxlength="4" placeholder="4-digit PIN"></div>
+      <button onclick="submitWithdrawForApproval()" style="width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),#0044ff);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer">💸 SUBMIT WITHDRAWAL</button>`;
+  }
+  else if(type === 'txns') {
+    const userTxns = transactions.filter(t => t.userId === currentUser.id);
+    document.getElementById('modalBody').innerHTML = `<div class="mt">Transactions<button class="mc" onclick="closeModal()">✕</button></div>
+      ${userTxns.length ? userTxns.map(t => `<div class="ir"><div><b>${t.type}</b><div style="font-size:11px;color:#888">${new Date(t.createdAt).toLocaleString()}</div></div><div style="font-weight:800;color:${t.amount>0?'green':'red'}">${t.amount>0?'+':''}₹${Math.abs(t.amount).toFixed(2)}</div><span class="status-badge" style="background:${t.status==='approved'?'#e8f5e9':t.status==='rejected'?'#ffebee':'#fff3e0'};color:${t.status==='approved'?'#2e7d32':t.status==='rejected'?'#c62828':'#ff9800'}">${t.status}</span></div>`).join('') : '<div style="text-align:center;padding:24px;color:#888">No transactions yet</div>'}`;
+  }
+  else if(type === 'depHist') {
+    const userDeps = deposits.filter(d => d.userId === currentUser.id);
+    document.getElementById('modalBody').innerHTML = `<div class="mt">Deposit History<button class="mc" onclick="closeModal()">✕</button></div>
+      ${userDeps.length ? userDeps.map(d => `<div class="ir"><div><b>₹${d.amount}</b><div style="font-size:11px;color:#888">${new Date(d.createdAt).toLocaleString()}</div><div style="font-size:10px">UTR: ${d.utr}</div></div><span class="status-badge" style="background:${d.status==='approved'?'#e8f5e9':d.status==='rejected'?'#ffebee':'#fff3e0'};color:${d.status==='approved'?'#2e7d32':d.status==='rejected'?'#c62828':'#ff9800'}">${d.status}</span></div>`).join('') : '<div style="text-align:center;padding:24px;color:#888">No deposits yet</div>'}`;
+  }
+  else if(type === 'wdHist') {
+    const userWds = withdrawals.filter(w => w.userId === currentUser.id);
+    document.getElementById('modalBody').innerHTML = `<div class="mt">Withdrawal History<button class="mc" onclick="closeModal()">✕</button></div>
+      ${userWds.length ? userWds.map(w => `<div class="ir"><div><b>₹${w.amount}</b><div style="font-size:11px;color:#888">${new Date(w.createdAt).toLocaleString()}</div></div><span class="status-badge" style="background:${w.status==='approved'?'#e8f5e9':w.status==='rejected'?'#ffebee':'#fff3e0'};color:${w.status==='approved'?'#2e7d32':w.status==='rejected'?'#c62828':'#ff9800'}">${w.status}</span></div>`).join('') : '<div style="text-align:center;padding:24px;color:#888">No withdrawals yet</div>'}`;
+  }
+  else if(type === 'pin') {
+    document.getElementById('modalBody').innerHTML = `<div class="mt">Set Payment PIN<button class="mc" onclick="closeModal()">✕</button></div>
+      <div class="fg"><label>New 4-Digit PIN</label><input class="fi" id="pA" type="password" maxlength="4" placeholder="Enter 4 digits"></div>
+      <div class="fg"><label>Confirm PIN</label><input class="fi" id="pB" type="password" maxlength="4" placeholder="Confirm PIN"></div>
+      <button onclick="setPin()" style="width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:12px;font-weight:800;cursor:pointer">SET PIN</button>`;
+  }
+  else if(type === 'chpass') {
+    document.getElementById('modalBody').innerHTML = `<div class="mt">Change Password<button class="mc" onclick="closeModal()">✕</button></div>
+      <div class="fg"><label>Current Password</label><input class="fi" id="pOld" type="password"></div>
+      <div class="fg"><label>New Password</label><input class="fi" id="pNew" type="password" placeholder="New password (min 6)"></div>
+      <button onclick="changePass()" style="width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:12px;font-weight:800;cursor:pointer">UPDATE PASSWORD</button>`;
+  }
+  document.getElementById('overlay').classList.add('open');
+}
+
+function checkWithdrawalEligibility() {
+  const referredUsers = users.filter(u => u.referredBy === currentUser?.refCode);
+  const depositedFriends = referredUsers.filter(u => u.balance >= 500);
+  return depositedFriends.length >= 2;
+}
+
+function submitWithdrawForApproval() {
+  const amt = parseFloat(document.getElementById('wAmt')?.value);
+  const name = document.getElementById('wName')?.value.trim();
+  const upi = document.getElementById('wUpi')?.value.trim();
+  const pin = document.getElementById('wPin')?.value;
+  
+  if(!amt || amt < 1000) { toast('Minimum withdrawal ₹1000'); return; }
+  if(!name) { toast('Enter account holder name'); return; }
+  if(!upi) { toast('Enter UPI ID'); return; }
+  if(!pin || pin.length !== 4) { toast('Enter 4-digit PIN'); return; }
+  if(currentUser.pin !== pin) { toast('Invalid PIN'); return; }
+  if(amt > currentUser.balance) { toast('Insufficient balance'); return; }
+  if(!checkWithdrawalEligibility()) { toast('Withdrawal locked! Refer 2 friends with ₹500+ deposit.'); return; }
+  
+  const wdReq = {
+    id: generateId(),
+    userId: currentUser.id,
+    userPhone: currentUser.phone,
+    amount: amt,
+    upi: upi,
+    accountName: name,
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  };
+  withdrawals.push(wdReq);
+  addTransaction(currentUser.id, 'withdrawal_request', -amt, 'pending');
+  saveData();
+  
+  // Send email to admin for approval
+  const subject = encodeURIComponent(`WITHDRAWAL APPROVAL NEEDED - ₹${amt}`);
+  const body = encodeURIComponent(
+    `New Withdrawal Request!\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `💰 AMOUNT: ₹${amt}\n` +
+    `👤 USER: ${currentUser.phone} (${currentUser.id})\n` +
+    `🏦 ACCOUNT: ${name}\n` +
+    `📲 UPI ID: ${upi}\n` +
+    `⏰ TIME: ${new Date().toLocaleString()}\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+    `To APPROVE this withdrawal, click the link below:\n` +
+    `👉 https://bigmoney-approve.web.app/approve?type=withdraw&id=${wdReq.id}&action=approve\n\n` +
+    `To REJECT this withdrawal, click the link below:\n` +
+    `👉 https://bigmoney-approve.web.app/approve?type=withdraw&id=${wdReq.id}&action=reject\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+  );
+  
+  window.location.href = `mailto:${ADMIN_TELEGRAM}@gmail.com?subject=${subject}&body=${body}`;
+  
+  closeModal();
+  toast('Withdrawal request submitted! Admin will review.');
+}
+
+function setPin() {
+  const a = document.getElementById('pA').value;
+  const b = document.getElementById('pB').value;
+  if(a.length !== 4) { toast('Enter 4-digit PIN'); return; }
+  if(a !== b) { toast('PINs do not match'); return; }
+  currentUser.pin = a;
+  saveData();
+  toast('PIN set successfully!');
+  closeModal();
+}
+
+function changePass() {
+  const oldP = document.getElementById('pOld').value;
+  const newP = document.getElementById('pNew').value;
+  if(oldP !== currentUser.password) { toast('Current password incorrect'); return; }
+  if(newP.length < 6) { toast('New password min 6 characters'); return; }
+  currentUser.password = newP;
+  saveData();
+  toast('Password changed!');
+  closeModal();
+}
+
+function calcU() {
+  const a = parseFloat(document.getElementById('uAmt').value) || 0;
+  document.getElementById('uBonus').textContent = Math.floor(a * 105 * 0.05) + ' INR';
+  document.getElementById('uReceive').textContent = Math.floor(a * 105) + ' INR';
+}
+
+function confirmUsdt() {
+  const a = parseFloat(document.getElementById('uAmt').value) || 0;
+  if(!a) { toast('Enter USDT amount'); return; }
+  
+  const subject = encodeURIComponent(`USDT DEPOSIT REQUEST - ${a} USDT`);
+  const body = encodeURIComponent(
+    `USDT Deposit Request!\n\n` +
+    `User: ${currentUser?.phone} (${currentUser?.id})\n` +
+    `Amount: ${a} USDT (₹${a*105})\n` +
+    `Please provide TRC20 address for payment.\n\n` +
+    `Contact on Telegram: @${currentUser?.phone || 'N/A'}`
+  );
+  window.location.href = `mailto:${ADMIN_TELEGRAM}@gmail.com?subject=${subject}&body=${body}`;
+  toast('Request sent to admin!');
+}
+
+// ============================================================
+// TOOL FUNCTIONS (Same as before)
+// ============================================================
+const WALLET_TYPES = [
+  {id:'mobikwik', name:'Mobikwik', color:'#0057d9', letter:'M+', cardBg:'#1a4dcc', upiSuffix:'@ikwik', brand:'MobiKwik'},
+  {id:'phonepe', name:'PhonePe', color:'#5f259f', letter:'Pe', cardBg:'#5f259f', upiSuffix:'@ybl', brand:'PhonePe'},
+  {id:'freecharge', name:'Freecharge', color:'#ff6600', letter:'F', cardBg:'#c0392b', upiSuffix:'@freecharge', brand:'Freecharge'},
+  {id:'airtel', name:'Airtel', color:'#e40000', letter:'Ai', cardBg:'#e53935', upiSuffix:'@airtel', brand:'Airtel'},
+  {id:'indus', name:'Indus', color:'#8b0000', letter:'In', cardBg:'#7b1fa2', upiSuffix:'@indus', brand:'Indus'},
+  {id:'paytm', name:'Paytm', color:'#002970', letter:'Pt', cardBg:'#1565c0', upiSuffix:'@paytm', brand:'Paytm', isNew:true},
+];
+
+function getWalletDef(typeId) { return WALLET_TYPES.find(w=>w.id===typeId) || WALLET_TYPES[0]; }
+
+let addStep = 0, addTypeId = '', addPhone = '', addPass = '', _generatedOtp = '', addOtpTimer = null;
+
+function openWalletTypePicker() {
+  const grid = WALLET_TYPES.map(w => `<div class="wtype-item" onclick="startAddTool('${w.id}')">
+    ${w.isNew ? '<span class="wtype-new">NEW</span>' : ''}
+    <div class="wtype-icon" style="background:${w.color}">${w.letter}</div>
+    <div class="wtype-name">${w.name}</div>
+  </div>`).join('');
+  document.getElementById('modalBody').innerHTML = `<div class="mt">Select Wallet Type<button class="mc" onclick="closeModal()">✕</button></div><div class="wtype-grid">${grid}</div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function startAddTool(typeId) {
+  addTypeId = typeId; addStep = 1; addPhone = ''; addPass = '';
+  openAddStepModal();
+}
+
+function openAddStepModal() {
+  const def = getWalletDef(addTypeId);
+  if(addStep === 1) {
+    document.getElementById('modalBody').innerHTML = `
+      <div class="mt">Add ${def.name}<button class="mc" onclick="closeModal()">✕</button></div>
+      <div class="step-wrap"><div class="step-col"><div class="step-circle active">1</div><div class="step-label active">Details</div></div><div class="step-line"></div><div class="step-col"><div class="step-circle inactive">2</div><div class="step-label inactive">Verify</div></div><div class="step-line"></div><div class="step-col"><div class="step-circle inactive">3</div><div class="step-label inactive">Complete</div></div></div>
+      <div class="add-tool-logo" style="background:${def.color}">${def.letter}</div>
+      <div class="add-tool-name">${def.name}</div>
+      <div style="color:#2196f3;font-size:16px;font-weight:800;margin-bottom:12px">Authorize ${def.name}</div>
+      <div class="authorize-box">Let us enjoy the work.<br>1) Enter your ${def.name} number.<br>2) Click the Next button to proceed.</div>
+      <div class="phone-input-row"><div class="phone-prefix">📞 +91</div><input id="addPhone" type="tel" placeholder="Enter your phone number" maxlength="10"></div>
+      <div class="pass-input-row"><span class="pi">🔒</span><input id="addPass" type="password" placeholder="Enter Payment Password (4...)"></div>
+      <div class="pass-hint" style="font-size:11px;color:#aaa;margin-bottom:18px">Letters, numbers, and symbols. No spaces.</div>
+      <button class="next-btn" onclick="addStep1Next()">Next</button>`;
+  }
+  else if(addStep === 2) {
+    document.getElementById('modalBody').innerHTML = `
+      <div class="mt">Add ${def.name}<button class="mc" onclick="closeModal()">✕</button></div>
+      <div class="step-wrap"><div class="step-col"><div class="step-circle done">✓</div><div class="step-label done">Details</div></div><div class="step-line done"></div><div class="step-col"><div class="step-circle active">2</div><div class="step-label active">Verify</div></div><div class="step-line"></div><div class="step-col"><div class="step-circle inactive">3</div><div class="step-label inactive">Complete</div></div></div>
+      <div class="otp-sent-info">✅ Your OTP for +91 ${addPhone}</div>
+      <div style="background:linear-gradient(135deg,#1a1aff,#0044ff);border-radius:16px;padding:18px;text-align:center;margin-bottom:18px">
+        <div style="color:rgba(255,255,255,0.8);font-size:11px;font-weight:700;margin-bottom:8px">YOUR OTP CODE</div>
+        <div id="otpDisplay" style="font-size:38px;font-weight:900;color:#ffd700;letter-spacing:10px;font-family:monospace">${_generatedOtp}</div>
+        <div style="color:rgba(255,255,255,0.6);font-size:11px;margin-top:8px">Enter this code in the boxes below</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:16px">
+        ${[0,1,2,3,4,5].map(i => `<input class="otp-box" id="ob${i}" type="tel" maxlength="1" oninput="otpInput(this,${i})" style="width:44px;height:54px;text-align:center;font-size:24px;font-weight:800">`).join('')}
+      </div>
+      <div class="otp-countdown" id="otpCd">Resend in <span id="otpSec">60</span>s</div>
+      <button class="next-btn" onclick="addStep2Verify()">Verify & Continue</button>
+      <button onclick="addStep=1;openAddStepModal()" style="width:100%;padding:11px;background:#f0f2f8;color:#666;border:none;border-radius:12px;margin-top:8px;cursor:pointer">← Back</button>`;
+    startOtpTimer();
+    setTimeout(() => document.getElementById('ob0')?.focus(), 100);
+  }
+  else if(addStep === 3) {
+    document.getElementById('modalBody').innerHTML = `
+      <div class="mt">Add ${def.name}<button class="mc" onclick="closeModal()">✕</button></div>
+      <div class="step-wrap"><div class="step-col"><div class="step-circle done">✓</div><div class="step-label done">Details</div></div><div class="step-line done"></div><div class="step-col"><div class="step-circle done">✓</div><div class="step-label done">Verify</div></div><div class="step-line done"></div><div class="step-col"><div class="step-circle active">3</div><div class="step-label active">Complete</div></div></div>
+      <div style="text-align:center;padding:20px">
+        <div style="font-size:60px">🎉</div>
+        <div style="font-size:20px;font-weight:800;color:#4caf50">${def.name} Added!</div>
+        <div style="font-size:13px;color:#666;margin:12px 0">Your tool is now <b style="color:#00c853">Running</b>.<br>Toggle the Withdraw switch to auto-withdraw.</div>
+        <div style="background:#f0fff4;border-radius:12px;padding:14px;margin:16px 0;text-align:left">
+          ✅ Phone: +91 ${addPhone}<br>
+          ✅ UPI: ${addPhone}${def.upiSuffix}<br>
+          ✅ Status: Running
+        </div>
+        <button onclick="closeModal();renderToolScreen()" style="width:100%;padding:13px;background:${def.color};color:#fff;border:none;border-radius:12px;font-weight:800;cursor:pointer">✅ Done</button>
+      </div>`;
+  }
+  document.getElementById('overlay').classList.add('open');
+}
+
+function addStep1Next() {
+  const ph = document.getElementById('addPhone')?.value?.trim();
+  const ps = document.getElementById('addPass')?.value?.trim();
+  if(!ph || ph.length !== 10) { toast('Enter valid 10-digit number'); return; }
+  if(!ps || ps.length < 4) { toast('Enter payment password (min 4 chars)'); return; }
+  addPhone = ph; addPass = ps;
+  _generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+  addStep = 2;
+  openAddStepModal();
+}
+
+function otpInput(el, i) {
+  el.value = el.value.replace(/[^0-9]/g, '');
+  if(el.value && i < 5) document.getElementById('ob' + (i+1))?.focus();
+}
+
+function getOtpValue() {
+  let val = '';
+  for(let i=0;i<6;i++) val += document.getElementById('ob'+i)?.value || '';
+  return val;
+}
+
+function addStep2Verify() {
+  if(getOtpValue() !== _generatedOtp) { toast('Wrong OTP!'); return; }
+  clearInterval(addOtpTimer);
+  const def = getWalletDef(addTypeId);
+  const newTool = { id: Date.now(), typeId: addTypeId, phone: addPhone, pass: addPass, upiId: addPhone + def.upiSuffix, running: true, wdActive: false };
+  userTools.push(newTool);
+  saveData();
+  addStep = 3;
+  openAddStepModal();
+}
+
+function startOtpTimer() {
+  clearInterval(addOtpTimer);
+  let left = 60;
+  const timer = setInterval(() => {
+    left--;
+    const secEl = document.getElementById('otpSec');
+    if(secEl) secEl.textContent = left;
+    if(left <= 0) { clearInterval(timer); document.getElementById('otpCd').innerHTML = '<span style="color:#2196f3;cursor:pointer;font-weight:700" onclick="resendOtp()">🔄 Resend OTP</span>'; }
+  }, 1000);
+  addOtpTimer = timer;
+}
+
+function resendOtp() {
+  _generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+  document.getElementById('otpDisplay').textContent = _generatedOtp;
+  for(let i=0;i<6;i++) { const b = document.getElementById('ob'+i); if(b) b.value = ''; }
+  document.getElementById('ob0')?.focus();
+  document.getElementById('otpCd').innerHTML = 'Resend in <span id="otpSec">60</span>s';
+  startOtpTimer();
+  toast('New OTP sent');
+}
+
+function renderToolScreen() {
+  const list = document.getElementById('toolCardsList');
+  const empty = document.getElementById('toolEmptyState');
+  if(!list) return;
+  if(userTools.length === 0) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  list.innerHTML = userTools.map((t, idx) => {
+    const def = getWalletDef(t.typeId);
+    return `<div class="tool-card" style="position:relative"><div class="tool-card-inner" style="background:${def.cardBg}">
+      <div class="tool-card-controls"><span class="wd-label">Withdraw</span>
+        <button class="wd-toggle ${t.wdActive ? 'on' : 'off'}" onclick="toggleTool(${idx})"><span class="wd-knob"></span></button>
+        <div class="wd-status ${t.running ? 'running' : 'stopped'}"><span class="status-dot"></span>${t.running ? 'RUNNING' : 'STOP'}</div>
+      </div>
+      ${!t.running ? '<div class="tool-card-error"><span>ℹ️</span> Please relink the tool</div>' : ''}
+      <div class="tool-card-upi-id">${t.upiId}</div>
+      <div class="tool-card-phone">${t.phone}</div>
+      <div class="tool-card-brand">${def.brand}</div>
+    </div>
+    <div style="display:flex;gap:8px;padding:12px 14px;background:#fff">
+      <button onclick="deleteTool(${idx})" style="flex:1;padding:9px;background:#fff0f0;color:var(--red);border:1px solid #fdd;border-radius:10px;font-weight:700;cursor:pointer">🗑 Remove</button>
+    </div></div>`;
+  }).join('');
+}
+
+function toggleTool(idx) {
+  userTools[idx].wdActive = !userTools[idx].wdActive;
+  userTools[idx].running = userTools[idx].wdActive;
+  saveData();
+  renderToolScreen();
+  renderHomeActiveTools();
+  toast(userTools[idx].wdActive ? 'Auto-withdraw ON' : 'Auto-withdraw OFF');
+}
+
+function deleteTool(idx) {
+  userTools.splice(idx, 1);
+  saveData();
+  renderToolScreen();
+  toast('Tool removed');
+}
+
+function renderHomeActiveTools() {
+  const el = document.getElementById('homeActiveTools');
+  if(!el) return;
+  const active = userTools.filter(t => t.wdActive);
+  if(!active.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div style="background:linear-gradient(135deg,#0a0a3a,#1a1aff);border-radius:14px;padding:14px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <div style="width:8px;height:8px;background:#00ff7f;border-radius:50%;box-shadow:0 0 8px #00ff7f;animation:blink 1.4s infinite"></div>
+      <span style="color:#fff;font-size:12px;font-weight:800">ACTIVE AUTO-WITHDRAWAL TOOLS</span>
+    </div>
+    ${active.map(t => `<div style="background:rgba(255,255,255,.1);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between">
+      <div><div style="color:#fff;font-weight:800">${getWalletDef(t.typeId).name}</div><div style="color:#ffd700;font-size:12px">${t.upiId}</div></div>
+      <div style="color:#00ff7f;font-size:12px;font-weight:700">● RUNNING</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ============================================================
+// NAVIGATION & UTILITIES
+// ============================================================
+function navigate(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+  document.getElementById(tab + 'Screen').classList.add('active');
+  document.getElementById('nav-' + tab).classList.add('active');
+  document.getElementById('fabBtn').classList.toggle('show', tab === 'tool');
+  if(tab === 'teams') loadTeamData();
+  if(tab === 'tool') renderToolScreen();
+  if(tab === 'home') renderHomeActiveTools();
+}
+
+function closeOverlay(e) { if(e.target === document.getElementById('overlay')) closeModal(); }
+function closeModal() { document.getElementById('overlay').classList.remove('open'); clearInterval(addOtpTimer); }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+let tmr;
+function startTimer() {
+  clearInterval(tmr);
+  function tick() {
+    const now = new Date(), end = new Date(); end.setHours(23,59,59,0);
+    const d = Math.max(0, Math.floor((end - now) / 1000));
+    const h = Math.floor(d / 3600), m = Math.floor((d % 3600) / 60);
+    const hh = String(h).padStart(2,'0'), mm = String(m).padStart(2,'0');
+    ['t1','t2','t3','t4'].forEach((id,i) => { const el = document.getElementById(id); if(el) el.textContent = [hh[0],hh[1],mm[0],mm[1]][i]; });
+  }
+  tick(); tmr = setInterval(tick, 1000);
+}
+
+loadData();
+if(currentUser) showApp();
+</script>
+</body>
+</html>
